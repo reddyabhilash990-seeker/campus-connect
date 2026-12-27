@@ -103,6 +103,30 @@ export async function loginStudent({ email, password }) {
   return { data, error: null }
 }
 
+// Request password reset email
+export async function requestPasswordReset({ email }) {
+  const normalizedEmail = email.trim().toLowerCase()
+
+  if (!normalizedEmail.endsWith(STUDENT_DOMAIN)) {
+    return {
+      error: 'Only VIT-AP student email addresses are allowed.',
+    }
+  }
+
+  const { data, error } = await supabase.auth.resetPasswordForEmail(
+    normalizedEmail,
+    {
+      redirectTo: window.location.origin,
+    }
+  )
+
+  if (error) {
+    return { error: error.message }
+  }
+
+  return { data, error: null }
+}
+
 // Student logout
 export async function logoutStudent() {
   const { error } = await supabase.auth.signOut()

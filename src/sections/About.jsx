@@ -1,77 +1,60 @@
 import { Eye, GraduationCap, ShieldCheck, Target, Zap } from 'lucide-react'
-import { motion } from 'framer-motion'
 
 const highlights = [
   {
     icon: ShieldCheck,
-    label: 'Verified Only',
+    label: 'Verified Access',
     value: '@vitapstudent.ac.in',
-    color: 'text-emerald-300',
   },
   {
     icon: Zap,
-    label: 'Live Sync',
-    value: 'Supabase Realtime',
-    color: 'text-cyan-300',
+    label: 'Realtime Sync',
+    value: 'Live chat & notifications',
   },
   {
     icon: GraduationCap,
-    label: 'Built For',
-    value: 'Every Batch & Dept',
-    color: 'text-violet-300',
+    label: 'Campus Wide',
+    value: 'All batches & departments',
   },
 ]
 
 export default function About() {
   return (
-    <section
-      id="about"
-      className="relative overflow-hidden border-t border-white/[0.07] px-6 py-24 md:px-10 md:py-28"
-    >
-      {/* Ambient glow */}
-      <div className="pointer-events-none absolute -left-24 top-1/2 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-violet-600/15 blur-[130px]" />
-
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="relative mx-auto max-w-6xl"
-      >
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          {/* Editorial left column */}
+    <section id="about" className="cc-border border-t px-4 py-16 sm:px-6 sm:py-24 md:px-10">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <span className="font-mono inline-block rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-xs uppercase tracking-[0.2em] text-violet-300">
-              About Us
-            </span>
-
-            <h2 className="font-display mt-5 text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-              More than an app.
-              <br />
-              <span className="text-gradient-neon">Your campus pulse.</span>
-            </h2>
-
-            <p className="mt-5 text-base leading-relaxed text-slate-300/90">
-              Campus Connect replaces scattered group chats, buried club
-              posters, and lost-item spam with one fast, student-first space
-              exclusively for VIT-AP.
+            <p className="font-mono cc-accent-text text-xs font-semibold uppercase tracking-[0.18em]">
+              About
             </p>
 
-            <div className="mt-8 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+            <h2 className="font-display cc-text mt-3 text-2xl font-bold leading-tight tracking-tight sm:text-4xl">
+              One trusted hub for VIT-AP students.
+            </h2>
+
+            <p className="cc-text-secondary mt-4 text-sm leading-relaxed sm:text-base">
+              Campus Connect brings together campus announcements, club events,
+              study groups, and lost-and-found reports in a single organized
+              space.
+            </p>
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
               {highlights.map((item) => {
                 const Icon = item.icon
 
                 return (
                   <div
                     key={item.label}
-                    className="flex items-center gap-3.5 rounded-2xl border border-white/[0.09] bg-white/[0.03] px-4 py-3.5 backdrop-blur-xl"
+                    className="cc-glass flex items-center gap-3.5 rounded-2xl px-4 py-3.5"
                   >
-                    <Icon size={20} className={item.color} />
+                    <div className="cc-muted-bg cc-text flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">
+                      <Icon size={17} />
+                    </div>
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">
+                      <p className="font-mono cc-text-muted text-[10px] uppercase tracking-wider">
                         {item.label}
                       </p>
-                      <p className="text-sm font-semibold text-white">
+                      <p className="cc-text text-sm font-semibold">
                         {item.value}
                       </p>
                     </div>
@@ -81,66 +64,60 @@ export default function About() {
             </div>
           </div>
 
-          {/* Right glass card stack */}
-          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
-            <div className="glass-panel glass-card-hover rounded-[26px] p-7">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-400/15 text-cyan-300">
-                <Target size={24} />
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+            <div className="cc-glass rounded-2xl p-6">
+              <div className="cc-muted-bg cc-text flex h-11 w-11 items-center justify-center rounded-xl">
+                <Target size={20} />
               </div>
 
-              <h3 className="font-display mt-6 text-2xl font-semibold text-white">
+              <h3 className="font-display cc-text mt-5 text-xl font-semibold">
                 Our Mission
               </h3>
 
-              <p className="mt-3 text-sm leading-relaxed text-slate-300/90">
-                Bring students together through open collaboration, effortless
-                knowledge sharing, and genuine interactions across every block
-                and department.
+              <p className="cc-text-secondary mt-2 text-sm leading-relaxed">
+                Make collaboration, knowledge sharing, and everyday student
+                communication effortless across every block and department.
               </p>
             </div>
 
-            <div className="glass-panel glass-card-hover rounded-[26px] p-7">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-fuchsia-400/30 bg-fuchsia-400/15 text-fuchsia-300">
-                <Eye size={24} />
+            <div className="cc-glass rounded-2xl p-6">
+              <div className="cc-muted-bg cc-text flex h-11 w-11 items-center justify-center rounded-xl">
+                <Eye size={20} />
               </div>
 
-              <h3 className="font-display mt-6 text-2xl font-semibold text-white">
+              <h3 className="font-display cc-text mt-5 text-xl font-semibold">
                 Our Vision
               </h3>
 
-              <p className="mt-3 text-sm leading-relaxed text-slate-300/90">
-                A connected university where no event goes missed, no study
-                question goes unanswered, and every student feels part of the
-                community from day one.
+              <p className="cc-text-secondary mt-2 text-sm leading-relaxed">
+                A connected university where no club event goes missed, study
+                partners are easy to find, and everyone feels part of the campus.
               </p>
             </div>
 
-            {/* Campus banner */}
-            <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-r from-cyan-500/40 via-violet-500/40 to-fuchsia-500/40 p-[1px] sm:col-span-2">
-              <div className="relative flex flex-col items-start justify-between gap-5 rounded-[25px] bg-[#090c18]/92 px-7 py-8 backdrop-blur-2xl sm:flex-row sm:items-center">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400/20 to-violet-500/20 text-cyan-200 ring-1 ring-white/15">
-                    <GraduationCap size={27} />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-xl font-semibold text-white">
-                      Built exclusively for VIT-AP Students
-                    </h3>
-                    <p className="mt-1.5 text-sm text-slate-300/85">
-                      Every account is email-verified with OTP so your campus
-                      space stays trusted, relevant, and student-owned.
-                    </p>
-                  </div>
+            <div className="cc-glass-strong flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:col-span-2 sm:flex-row sm:items-center">
+              <div className="flex items-start gap-4">
+                <div className="cc-muted-bg cc-text flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
+                  <GraduationCap size={22} />
                 </div>
-
-                <span className="font-mono shrink-0 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs text-cyan-200">
-                  VIT-AP · 2026
-                </span>
+                <div>
+                  <h3 className="font-display cc-text text-lg font-semibold">
+                    Built exclusively for VIT-AP
+                  </h3>
+                  <p className="cc-text-secondary mt-1 text-sm">
+                    Every account is OTP-verified with a student email so the
+                    space stays relevant and student-owned.
+                  </p>
+                </div>
               </div>
+
+              <span className="font-mono cc-muted-bg cc-text-secondary shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium">
+                VIT-AP · 2026
+              </span>
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }

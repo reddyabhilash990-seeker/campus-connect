@@ -562,23 +562,23 @@ function CampusFeed({ targetPostId }) {
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-5">
       {/* Create Post */}
       <form
         onSubmit={handleCreatePost}
-        className="glass-panel rounded-[26px] p-5 sm:p-6"
+        className="cc-glass-strong rounded-3xl p-5 sm:p-6"
       >
         <textarea
           value={content}
           onChange={(e) => setContent(e.target.value)}
           placeholder="What's happening on campus?"
-          rows="4"
-          className="glass-input w-full resize-none rounded-2xl p-4 text-sm leading-relaxed"
+          rows="3"
+          className="cc-input w-full resize-none rounded-2xl p-4 text-sm leading-relaxed"
         />
 
         {file && (
-          <div className="mt-3 flex items-center justify-between rounded-xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-2.5">
-            <span className="truncate text-sm text-cyan-100">
+          <div className="cc-accent-pill mt-3 flex items-center justify-between rounded-xl px-4 py-2.5">
+            <span className="truncate text-sm">
               {file.name}
             </span>
 
@@ -588,7 +588,7 @@ function CampusFeed({ targetPostId }) {
                 setFile(null)
                 document.getElementById('campus-media-input').value = ''
               }}
-              className="ml-3 shrink-0 text-xs font-medium text-rose-300 transition hover:text-rose-200"
+              className="ml-3 shrink-0 text-xs font-medium text-rose-600 hover:underline dark:text-rose-300"
             >
               Remove
             </button>
@@ -597,8 +597,8 @@ function CampusFeed({ targetPostId }) {
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-cyan-400/25 bg-cyan-400/10 px-3.5 py-2 text-sm font-medium text-cyan-200 transition hover:border-cyan-400/45 hover:bg-cyan-400/18">
-              <Image size={17} />
+            <label className="cc-btn-secondary inline-flex cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium">
+              <Image size={16} />
               Photo / Video
 
               <input
@@ -610,8 +610,8 @@ function CampusFeed({ targetPostId }) {
               />
             </label>
 
-            <span className="flex items-center gap-1.5 text-xs text-slate-400">
-              <Video size={15} className="text-slate-500" />
+            <span className="cc-text-muted flex items-center gap-1.5 text-xs">
+              <Video size={14} />
               Images &amp; videos supported
             </span>
           </div>
@@ -619,12 +619,12 @@ function CampusFeed({ targetPostId }) {
           <button
             type="submit"
             disabled={loading}
-            className="btn-neon inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold"
+            className="cc-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
           >
             {loading ? (
-              <Loader2 size={17} className="animate-spin" />
+              <Loader2 size={16} className="animate-spin" />
             ) : (
-              <Send size={17} />
+              <Send size={16} />
             )}
 
             {loading ? 'Posting...' : 'Post'}
@@ -632,30 +632,30 @@ function CampusFeed({ targetPostId }) {
         </div>
 
         {message && (
-          <p className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-200">
+          <p className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-700 dark:text-rose-200">
             {message}
           </p>
         )}
       </form>
 
       {/* Campus Posts */}
-      <div className="space-y-5">
+      <div className="space-y-4">
         {fetching ? (
-          <div className="glass-panel flex flex-col items-center justify-center rounded-[26px] py-14">
-            <Loader2 size={28} className="animate-spin text-cyan-400" />
-            <p className="mt-3 text-sm text-slate-400">Loading campus posts...</p>
+          <div className="cc-glass flex flex-col items-center justify-center rounded-3xl py-14">
+            <Loader2 size={26} className="cc-text-secondary animate-spin" />
+            <p className="cc-text-secondary mt-3 text-sm">Loading campus posts...</p>
           </div>
         ) : posts.length === 0 ? (
-          <div className="glass-panel rounded-[26px] py-14 text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300">
-              <MessageCircle size={26} />
+          <div className="cc-glass rounded-3xl py-14 text-center">
+            <div className="cc-muted-bg cc-text mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl">
+              <MessageCircle size={22} />
             </div>
 
-            <p className="font-display text-lg font-semibold text-white">
+            <p className="font-display cc-text text-lg font-semibold">
               No posts yet
             </p>
 
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="cc-text-secondary mt-1 text-sm">
               Be the first to share something with VIT-AP!
             </p>
           </div>
@@ -664,16 +664,16 @@ function CampusFeed({ targetPostId }) {
             <article
               id={`campus-post-${post.id}`}
               key={post.id}
-              className={`glass-panel rounded-[26px] p-5 transition-all duration-500 sm:p-6 ${
+              className={`cc-glass rounded-3xl p-5 transition-all duration-300 sm:p-6 ${
                 highlightedPostId === post.id
-                  ? 'border-cyan-400/70 bg-cyan-400/[0.08] ring-2 ring-cyan-400/40 shadow-[0_0_40px_rgba(34,211,238,0.2)]'
-                  : 'hover:border-white/18'
+                  ? 'ring-2 ring-blue-600'
+                  : ''
               }`}
             >
               {/* Post Author and Actions */}
               <div className="mb-4 flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-cyan-400/30 bg-gradient-to-br from-cyan-500/20 to-violet-500/20">
+                  <div className="cc-border cc-muted-bg h-11 w-11 shrink-0 overflow-hidden rounded-full border">
                     {post.profiles?.avatar_url ? (
                       <img
                         src={post.profiles.avatar_url}
@@ -681,18 +681,18 @@ function CampusFeed({ targetPostId }) {
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center text-cyan-200">
-                        <User size={20} />
+                      <div className="cc-text flex h-full w-full items-center justify-center">
+                        <User size={19} />
                       </div>
                     )}
                   </div>
 
                   <div className="min-w-0">
-                    <p className="truncate font-semibold text-white">
+                    <p className="cc-text truncate font-semibold">
                       {post.profiles?.full_name || 'VIT-AP Student'}
                     </p>
 
-                    <p className="font-mono truncate text-[11px] text-slate-400">
+                    <p className="font-mono cc-text-muted truncate text-[11px]">
                       @{post.profiles?.username || 'student'} ·{' '}
                       {new Date(post.created_at).toLocaleString()}
                     </p>
@@ -701,28 +701,28 @@ function CampusFeed({ targetPostId }) {
 
                 {post.user_id === currentUser?.id &&
                   editingPostId !== post.id && (
-                    <div className="flex shrink-0 gap-1.5">
+                    <div className="flex shrink-0 gap-1">
                       <button
                         type="button"
                         onClick={() => startEditingPost(post)}
                         disabled={postActionLoading === post.id}
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-white/10 hover:text-cyan-300 disabled:opacity-50"
+                        className="cc-text-muted cc-hover-bg rounded-lg p-2 transition disabled:opacity-50"
                         title="Edit post"
                       >
-                        <Pencil size={16} />
+                        <Pencil size={15} />
                       </button>
 
                       <button
                         type="button"
                         onClick={() => handleDeletePost(post)}
                         disabled={postActionLoading === post.id}
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-500/15 hover:text-rose-300 disabled:opacity-50"
+                        className="cc-text-muted rounded-lg p-2 transition hover:bg-rose-500/10 hover:text-rose-600 disabled:opacity-50 dark:hover:text-rose-400"
                         title="Delete post"
                       >
                         {postActionLoading === post.id ? (
-                          <Loader2 size={16} className="animate-spin" />
+                          <Loader2 size={15} className="animate-spin" />
                         ) : (
-                          <Trash2 size={16} />
+                          <Trash2 size={15} />
                         )}
                       </button>
                     </div>
@@ -735,9 +735,9 @@ function CampusFeed({ targetPostId }) {
                   <textarea
                     value={editPostContent}
                     onChange={(e) => setEditPostContent(e.target.value)}
-                    rows="4"
+                    rows="3"
                     placeholder="Edit your post..."
-                    className="glass-input w-full resize-none rounded-2xl p-4 text-sm"
+                    className="cc-input w-full resize-none rounded-2xl p-4 text-sm"
                   />
 
                   <div className="flex flex-wrap gap-2">
@@ -745,7 +745,7 @@ function CampusFeed({ targetPostId }) {
                       type="button"
                       onClick={() => handleEditPost(post)}
                       disabled={postActionLoading === post.id}
-                      className="btn-neon inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold"
+                      className="cc-btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold"
                     >
                       {postActionLoading === post.id ? (
                         <>
@@ -761,7 +761,7 @@ function CampusFeed({ targetPostId }) {
                       type="button"
                       onClick={cancelEditingPost}
                       disabled={postActionLoading === post.id}
-                      className="inline-flex items-center gap-1 rounded-xl border border-white/12 bg-white/[0.05] px-4 py-2 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white disabled:opacity-50"
+                      className="cc-btn-secondary inline-flex items-center gap-1 rounded-xl px-4 py-2 text-sm"
                     >
                       <X size={15} />
                       Cancel
@@ -770,45 +770,42 @@ function CampusFeed({ targetPostId }) {
                 </div>
               ) : (
                 <>
-                  {/* Post Content */}
                   {post.content && (
-                    <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-slate-100">
+                    <p className="cc-text whitespace-pre-wrap text-[15px] leading-relaxed">
                       {post.content}
                     </p>
                   )}
 
-                  {/* Post Image */}
                   {post.signedUrl && post.media_type === 'image' && (
                     <img
                       src={post.signedUrl}
                       alt="Campus post"
-                      className="mt-4 max-h-[460px] w-full rounded-2xl border border-white/10 bg-[#05060b] object-contain"
+                      className="cc-border mt-4 max-h-[460px] w-full rounded-2xl border bg-black/5 object-contain dark:bg-black/30"
                     />
                   )}
 
-                  {/* Post Video */}
                   {post.signedUrl && post.media_type === 'video' && (
                     <video
                       src={post.signedUrl}
                       controls
-                      className="mt-4 max-h-[460px] w-full rounded-2xl border border-white/10 bg-[#05060b]"
+                      className="cc-border mt-4 max-h-[460px] w-full rounded-2xl border bg-black"
                     />
                   )}
 
                   {/* Like and Comment Counts */}
-                  <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/[0.08] pt-4">
+                  <div className="cc-border mt-5 flex flex-wrap items-center gap-2.5 border-t pt-4">
                     <button
                       type="button"
                       onClick={() => handleLike(post)}
                       disabled={likingPost === post.id}
                       className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-medium transition ${
                         post.isLiked
-                          ? 'border-rose-500/35 bg-rose-500/15 text-rose-300'
-                          : 'border-white/[0.08] bg-white/[0.03] text-slate-300 hover:border-rose-400/35 hover:bg-rose-500/10 hover:text-rose-200'
+                          ? 'border-rose-500/35 bg-rose-500/12 text-rose-600 dark:text-rose-300'
+                          : 'cc-subtle cc-text-secondary hover:border-rose-500/30 hover:text-rose-600 dark:hover:text-rose-300'
                       }`}
                     >
                       <Heart
-                        size={17}
+                        size={16}
                         fill={post.isLiked ? 'currentColor' : 'none'}
                       />
                       <span>
@@ -826,11 +823,11 @@ function CampusFeed({ targetPostId }) {
                       }
                       className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-medium transition ${
                         expandedComments[post.id]
-                          ? 'border-cyan-400/35 bg-cyan-400/15 text-cyan-200'
-                          : 'border-white/[0.08] bg-white/[0.03] text-slate-300 hover:border-cyan-400/35 hover:bg-cyan-400/10 hover:text-cyan-200'
+                          ? 'cc-accent-pill'
+                          : 'cc-subtle cc-text-secondary cc-hover-bg'
                       }`}
                     >
-                      <MessageCircle size={17} />
+                      <MessageCircle size={16} />
                       <span>
                         {post.commentsCount}{' '}
                         {post.commentsCount === 1 ? 'Comment' : 'Comments'}
@@ -840,21 +837,20 @@ function CampusFeed({ targetPostId }) {
 
                   {/* Expandable Comments Section */}
                   {expandedComments[post.id] && (
-                    <div className="mt-4 border-t border-white/[0.08] pt-4">
-                      <h3 className="font-mono mb-3 text-xs uppercase tracking-[0.18em] text-slate-400">
+                    <div className="cc-border mt-4 border-t pt-4">
+                      <h3 className="font-mono cc-text-muted mb-3 text-xs uppercase tracking-[0.16em]">
                         Comments
                       </h3>
 
-                      {/* Existing Comments */}
-                      <div className="space-y-3">
+                      <div className="space-y-2.5">
                         {post.comments.map((comment) => (
                           <div
                             key={comment.id}
-                            className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3.5"
+                            className="cc-subtle rounded-2xl p-3.5"
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div className="flex min-w-0 items-center gap-2.5">
-                                <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-cyan-400/25 bg-cyan-500/15">
+                                <div className="cc-border cc-muted-bg h-8 w-8 shrink-0 overflow-hidden rounded-full border">
                                   {comment.profiles?.avatar_url ? (
                                     <img
                                       src={comment.profiles.avatar_url}
@@ -862,18 +858,18 @@ function CampusFeed({ targetPostId }) {
                                       className="h-full w-full object-cover"
                                     />
                                   ) : (
-                                    <div className="flex h-full w-full items-center justify-center text-cyan-200">
-                                      <User size={15} />
+                                    <div className="cc-text flex h-full w-full items-center justify-center">
+                                      <User size={14} />
                                     </div>
                                   )}
                                 </div>
 
                                 <div className="min-w-0 flex-1">
-                                  <p className="truncate text-sm font-semibold text-white">
+                                  <p className="cc-text truncate text-sm font-semibold">
                                     {comment.profiles?.full_name || 'VIT-AP Student'}
                                   </p>
 
-                                  <p className="font-mono text-[10px] text-slate-500">
+                                  <p className="font-mono cc-text-muted text-[10px]">
                                     @{comment.profiles?.username || 'student'} ·{' '}
                                     {new Date(comment.created_at).toLocaleString()}
                                   </p>
@@ -886,20 +882,20 @@ function CampusFeed({ targetPostId }) {
                                     <button
                                       type="button"
                                       onClick={() => startEditingComment(comment)}
-                                      className="rounded-lg p-1.5 text-slate-400 transition hover:bg-white/10 hover:text-cyan-300"
+                                      className="cc-text-muted cc-hover-bg rounded-lg p-1.5"
                                       title="Edit comment"
                                     >
-                                      <Pencil size={14} />
+                                      <Pencil size={13} />
                                     </button>
 
                                     <button
                                       type="button"
                                       onClick={() => handleDeleteComment(comment.id)}
                                       disabled={commentActionLoading === comment.id}
-                                      className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-500/15 hover:text-rose-300 disabled:opacity-50"
+                                      className="cc-text-muted rounded-lg p-1.5 hover:bg-rose-500/10 hover:text-rose-600 disabled:opacity-50 dark:hover:text-rose-400"
                                       title="Delete comment"
                                     >
-                                      <Trash2 size={14} />
+                                      <Trash2 size={13} />
                                     </button>
                                   </div>
                                 )}
@@ -913,7 +909,7 @@ function CampusFeed({ targetPostId }) {
                                     setEditCommentContent(e.target.value)
                                   }
                                   rows="2"
-                                  className="glass-input w-full resize-none rounded-xl p-3 text-sm"
+                                  className="cc-input w-full resize-none rounded-xl p-3 text-sm"
                                 />
 
                                 <div className="flex gap-2">
@@ -921,7 +917,7 @@ function CampusFeed({ targetPostId }) {
                                     type="button"
                                     onClick={() => handleEditComment(comment.id)}
                                     disabled={commentActionLoading === comment.id}
-                                    className="btn-neon rounded-lg px-3 py-1.5 text-xs font-semibold"
+                                    className="cc-btn-primary rounded-lg px-3 py-1.5 text-xs font-semibold"
                                   >
                                     {commentActionLoading === comment.id
                                       ? 'Saving...'
@@ -934,7 +930,7 @@ function CampusFeed({ targetPostId }) {
                                       setEditingCommentId(null)
                                       setEditCommentContent('')
                                     }}
-                                    className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs text-slate-300 transition hover:bg-white/10"
+                                    className="cc-btn-secondary inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs"
                                   >
                                     <X size={13} />
                                     Cancel
@@ -942,7 +938,7 @@ function CampusFeed({ targetPostId }) {
                                 </div>
                               </div>
                             ) : (
-                              <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-200">
+                              <p className="cc-text mt-2 whitespace-pre-wrap text-sm leading-relaxed">
                                 {comment.content}
                               </p>
                             )}
@@ -950,7 +946,7 @@ function CampusFeed({ targetPostId }) {
                         ))}
 
                         {post.comments.length === 0 && (
-                          <p className="text-sm text-slate-500">
+                          <p className="cc-text-muted text-sm">
                             No comments yet. Start the conversation!
                           </p>
                         )}
@@ -971,7 +967,7 @@ function CampusFeed({ targetPostId }) {
                             }))
                           }
                           placeholder="Write a comment..."
-                          className="glass-input min-w-0 flex-1 rounded-xl px-4 py-2.5 text-sm"
+                          className="cc-input min-w-0 flex-1 rounded-xl px-4 py-2.5 text-sm"
                         />
 
                         <button
@@ -980,12 +976,12 @@ function CampusFeed({ targetPostId }) {
                             !commentDrafts[post.id]?.trim() ||
                             commentLoading === post.id
                           }
-                          className="btn-neon inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
+                          className="cc-btn-primary inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
                         >
                           {commentLoading === post.id ? (
-                            <Loader2 size={16} className="animate-spin" />
+                            <Loader2 size={15} className="animate-spin" />
                           ) : (
-                            <Send size={16} />
+                            <Send size={15} />
                           )}
 
                           <span className="hidden sm:inline">Send</span>

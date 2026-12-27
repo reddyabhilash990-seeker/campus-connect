@@ -27,7 +27,7 @@ function StudentAvatar({ profile, size = 'w-10 h-10' }) {
       <img
         src={profile.avatar_url}
         alt={displayName}
-        className={`${size} shrink-0 rounded-full border border-white/15 object-cover`}
+        className={`${size} cc-border shrink-0 rounded-full border object-cover`}
       />
     )
   }
@@ -41,9 +41,9 @@ function StudentAvatar({ profile, size = 'w-10 h-10' }) {
 
   return (
     <div
-      className={`${size} shrink-0 flex items-center justify-center rounded-full border border-fuchsia-400/25 bg-gradient-to-br from-fuchsia-500/20 to-violet-500/20 text-sm font-semibold text-fuchsia-200`}
+      className={`${size} cc-muted-bg cc-text cc-border shrink-0 flex items-center justify-center rounded-full border text-sm font-semibold`}
     >
-      {initials || <UserRound size={18} />}
+      {initials || <UserRound size={17} />}
     </div>
   )
 }
@@ -53,36 +53,36 @@ function OrganizerProfile({ creator, isOwner = false }) {
     creator?.full_name || creator?.username || 'Campus Student'
 
   return (
-    <div className="flex items-center gap-3 border-t border-white/[0.08] pt-3.5">
+    <div className="cc-border flex items-center gap-3 border-t pt-3.5">
       <StudentAvatar profile={creator} size="w-10 h-10" />
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="truncate text-sm font-semibold text-white">
+          <p className="cc-text truncate text-sm font-semibold">
             {displayName}
           </p>
 
           {isOwner && (
-            <span className="rounded-full border border-fuchsia-400/30 bg-fuchsia-400/15 px-2 py-0.5 text-[10px] font-medium text-fuchsia-200">
+            <span className="cc-accent-pill rounded-full px-2 py-0.5 text-[10px] font-medium">
               You
             </span>
           )}
         </div>
 
         {creator?.username && (
-          <p className="font-mono truncate text-[11px] text-cyan-300">
+          <p className="font-mono cc-accent-text truncate text-[11px]">
             @{creator.username}
           </p>
         )}
 
         {creator?.department && (
-          <p className="truncate text-[11px] text-slate-500">
+          <p className="cc-text-muted truncate text-[11px]">
             {creator.department}
           </p>
         )}
       </div>
 
-      <span className="font-mono shrink-0 text-[10px] uppercase tracking-wider text-slate-500">
+      <span className="font-mono cc-text-muted shrink-0 text-[10px] uppercase tracking-wider">
         Organizer
       </span>
     </div>
@@ -524,35 +524,34 @@ function Events({ userId }) {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <Loader2 className="h-7 w-7 animate-spin text-fuchsia-400" />
+        <Loader2 className="cc-text-secondary h-7 w-7 animate-spin" />
       </div>
     )
   }
 
   return (
-    <div className="space-y-6 text-white">
+    <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-slate-400">
+        <p className="cc-text-secondary text-sm">
           Discover campus events, workshops, and student club meetups.
         </p>
 
         <button
           type="button"
           onClick={openCreateModal}
-          className="btn-neon inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
+          className="cc-btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
         >
-          <Plus size={17} />
+          <Plus size={16} />
           Create Event
         </button>
       </div>
 
       {message && (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-fuchsia-400/25 bg-fuchsia-500/10 px-4 py-3 text-sm text-fuchsia-100">
+        <div className="cc-accent-pill flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm">
           <span>{message}</span>
           <button
             type="button"
             onClick={() => setMessage('')}
-            className="text-fuchsia-200 transition hover:text-white"
             aria-label="Dismiss message"
           >
             <X size={16} />
@@ -564,21 +563,21 @@ function Events({ userId }) {
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
           <Search
-            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-            size={18}
+            className="cc-text-muted pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2"
+            size={17}
           />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search events..."
-            className="glass-input w-full rounded-xl py-3 pl-11 pr-4 text-sm"
+            className="cc-input w-full rounded-xl py-3 pl-10 pr-4 text-sm"
           />
         </div>
 
         <select
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
-          className="glass-input rounded-xl px-4 py-3 text-sm sm:min-w-[185px]"
+          className="cc-input rounded-xl px-4 py-3 text-sm sm:min-w-[185px]"
         >
           <option value="All">All Categories</option>
           {categories.map((category) => (
@@ -591,38 +590,38 @@ function Events({ userId }) {
 
       {/* Stats */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="glass-panel rounded-[22px] p-5">
+        <div className="cc-glass rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-slate-400">Total Events</p>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-fuchsia-400/25 bg-fuchsia-500/15 text-fuchsia-300">
-              <CalendarDays size={18} />
+            <p className="cc-text-secondary text-sm">Total Events</p>
+            <div className="cc-muted-bg cc-text flex h-9 w-9 items-center justify-center rounded-xl">
+              <CalendarDays size={17} />
             </div>
           </div>
-          <p className="font-display mt-3 text-3xl font-bold text-white">
+          <p className="font-display cc-text mt-3 text-3xl font-bold">
             {events.length}
           </p>
         </div>
 
-        <div className="glass-panel rounded-[22px] p-5">
+        <div className="cc-glass rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-slate-400">Events Joined</p>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-400/15 text-emerald-300">
-              <CalendarCheck size={18} />
+            <p className="cc-text-secondary text-sm">Events Joined</p>
+            <div className="cc-muted-bg flex h-9 w-9 items-center justify-center rounded-xl text-emerald-600 dark:text-emerald-300">
+              <CalendarCheck size={17} />
             </div>
           </div>
-          <p className="font-display mt-3 text-3xl font-bold text-white">
+          <p className="font-display cc-text mt-3 text-3xl font-bold">
             {joinedEvents.length}
           </p>
         </div>
 
-        <div className="glass-panel rounded-[22px] p-5">
+        <div className="cc-glass rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-slate-400">Total Registrations</p>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/15 text-cyan-300">
-              <Users size={18} />
+            <p className="cc-text-secondary text-sm">Total Registrations</p>
+            <div className="cc-muted-bg cc-accent-text flex h-9 w-9 items-center justify-center rounded-xl">
+              <Users size={17} />
             </div>
           </div>
-          <p className="font-display mt-3 text-3xl font-bold text-white">
+          <p className="font-display cc-text mt-3 text-3xl font-bold">
             {Object.values(participants).reduce(
               (total, count) => total + count,
               0
@@ -632,14 +631,14 @@ function Events({ userId }) {
       </div>
 
       {filteredEvents.length === 0 ? (
-        <div className="glass-panel rounded-[26px] py-16 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-fuchsia-400/25 bg-fuchsia-500/10 text-fuchsia-300">
-            <CalendarDays size={26} />
+        <div className="cc-glass rounded-3xl py-16 text-center">
+          <div className="cc-muted-bg cc-text mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl">
+            <CalendarDays size={22} />
           </div>
-          <h3 className="font-display text-lg font-semibold text-white">
+          <h3 className="font-display cc-text text-lg font-semibold">
             No events found
           </h3>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="cc-text-secondary mt-1 text-sm">
             Try another search or create a new campus event.
           </p>
         </div>
@@ -653,61 +652,60 @@ function Events({ userId }) {
             return (
               <div
                 key={event.id}
-                className="glass-panel glass-card-hover overflow-hidden rounded-[26px] hover:border-fuchsia-400/35"
+                className="cc-glass cc-card-hover overflow-hidden rounded-3xl"
               >
                 {event.image_url ? (
                   <img
                     src={event.image_url}
                     alt={event.title}
-                    className="h-44 w-full border-b border-white/[0.08] bg-[#05060b] object-cover"
+                    className="cc-border h-44 w-full border-b bg-black/5 object-cover dark:bg-black/30"
                   />
                 ) : (
-                  <div className="relative flex h-36 items-center justify-center overflow-hidden border-b border-white/[0.08] bg-gradient-to-br from-fuchsia-600/25 via-violet-600/20 to-cyan-500/15">
-                    <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-40" />
-                    <CalendarDays size={40} className="relative text-fuchsia-200" />
+                  <div className="cc-border cc-muted-bg flex h-36 items-center justify-center border-b">
+                    <CalendarDays size={36} className="cc-text-muted" />
                   </div>
                 )}
 
                 <div className="space-y-4 p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono rounded-full border border-fuchsia-400/25 bg-fuchsia-400/12 px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-fuchsia-200">
+                    <span className="font-mono cc-accent-pill rounded-full px-3 py-0.5 text-[10px] font-medium uppercase tracking-wider">
                       {event.category}
                     </span>
 
                     {isPast && (
-                      <span className="rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 text-[11px] text-slate-400">
+                      <span className="cc-muted-bg cc-text-muted rounded-full px-2.5 py-0.5 text-[11px]">
                         Completed
                       </span>
                     )}
                   </div>
 
                   <div>
-                    <h3 className="font-display text-lg font-semibold text-white">
+                    <h3 className="font-display cc-text text-lg font-semibold">
                       {event.title}
                     </h3>
-                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-300/90">
+                    <p className="cc-text-secondary mt-1.5 line-clamp-3 text-sm leading-relaxed">
                       {event.description}
                     </p>
                   </div>
 
-                  <div className="space-y-2 text-xs text-slate-300">
+                  <div className="cc-text-secondary space-y-1.5 text-xs">
                     <p className="flex items-center gap-2">
-                      <CalendarDays size={14} className="shrink-0 text-fuchsia-300" />
+                      <CalendarDays size={14} className="shrink-0" />
                       {formatDate(event.event_date)}
                     </p>
 
                     <p className="flex items-center gap-2">
-                      <Clock size={14} className="shrink-0 text-cyan-300" />
+                      <Clock size={14} className="shrink-0" />
                       {formatTime(event.event_date)}
                     </p>
 
                     <p className="flex items-center gap-2">
-                      <MapPin size={14} className="shrink-0 text-amber-300" />
+                      <MapPin size={14} className="shrink-0" />
                       <span className="truncate">{event.location}</span>
                     </p>
 
                     <p className="flex items-center gap-2">
-                      <Users size={14} className="shrink-0 text-emerald-300" />
+                      <Users size={14} className="shrink-0" />
                       {participants[event.id] || 0} participants
                     </p>
                   </div>
@@ -720,9 +718,9 @@ function Events({ userId }) {
                   <button
                     type="button"
                     onClick={() => setSelectedEvent(event)}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] py-2.5 text-sm font-medium text-slate-100 transition hover:border-fuchsia-400/40 hover:bg-fuchsia-400/10"
+                    className="cc-btn-secondary flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-medium"
                   >
-                    <Eye size={16} />
+                    <Eye size={15} />
                     View Details
                   </button>
 
@@ -731,9 +729,9 @@ function Events({ userId }) {
                       <button
                         type="button"
                         onClick={() => openParticipantsModal(event)}
-                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 py-2.5 text-sm font-medium text-cyan-200 transition hover:bg-cyan-400/20"
+                        className="cc-accent-pill flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-medium transition hover:opacity-85"
                       >
-                        <Users size={16} />
+                        <Users size={15} />
                         View Participants ({participants[event.id] || 0})
                       </button>
 
@@ -741,18 +739,18 @@ function Events({ userId }) {
                         <button
                           type="button"
                           onClick={() => openEditModal(event)}
-                          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-violet-400/30 bg-violet-500/15 py-2.5 text-sm font-medium text-violet-200 transition hover:bg-violet-500/25"
+                          className="cc-btn-secondary flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-medium"
                         >
-                          <Pencil size={15} />
+                          <Pencil size={14} />
                           Edit
                         </button>
 
                         <button
                           type="button"
                           onClick={() => setDeletingEvent(event)}
-                          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 py-2.5 text-sm font-medium text-rose-300 transition hover:bg-rose-500/20"
+                          className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 py-2.5 text-sm font-medium text-rose-700 transition hover:bg-rose-500/20 dark:text-rose-300"
                         >
-                          <Trash2 size={15} />
+                          <Trash2 size={14} />
                           Delete
                         </button>
                       </div>
@@ -768,8 +766,8 @@ function Events({ userId }) {
                         }
                         className={`w-full rounded-xl py-2.5 text-sm font-semibold transition ${
                           isJoined
-                            ? 'border border-white/12 bg-white/[0.06] text-slate-200 hover:border-rose-400/35 hover:bg-rose-500/15 hover:text-rose-200'
-                            : 'btn-neon'
+                            ? 'cc-btn-secondary hover:border-rose-500/35 hover:text-rose-600 dark:hover:text-rose-300'
+                            : 'cc-btn-primary'
                         }`}
                       >
                         {isJoined ? 'Leave Event' : 'Join Event'}
@@ -786,11 +784,11 @@ function Events({ userId }) {
       {/* EVENT DETAILS MODAL */}
       {selectedEvent && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-sm"
           onClick={() => setSelectedEvent(null)}
         >
           <div
-            className="glass-modal max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[28px]"
+            className="cc-modal max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative">
@@ -801,28 +799,27 @@ function Events({ userId }) {
                   className="h-56 w-full object-cover sm:h-72"
                 />
               ) : (
-                <div className="relative flex h-56 w-full items-center justify-center overflow-hidden bg-gradient-to-br from-fuchsia-600/30 via-violet-600/25 to-cyan-500/20 sm:h-64">
-                  <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-40" />
-                  <CalendarDays size={60} className="relative text-fuchsia-200" />
+                <div className="cc-muted-bg flex h-56 w-full items-center justify-center sm:h-64">
+                  <CalendarDays size={56} className="cc-text-muted" />
                 </div>
               )}
 
               <button
                 type="button"
                 onClick={() => setSelectedEvent(null)}
-                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-xl transition hover:bg-black/80"
+                className="cc-glass-strong cc-text absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full"
                 aria-label="Close details"
               >
-                <X size={20} />
+                <X size={18} />
               </button>
 
-              <span className="font-mono absolute bottom-4 left-4 rounded-full border border-white/20 bg-black/60 px-4 py-1.5 text-[11px] font-medium uppercase tracking-wider text-fuchsia-200 backdrop-blur-xl">
+              <span className="font-mono cc-glass-strong cc-text absolute bottom-4 left-4 rounded-full px-3.5 py-1 text-[11px] font-medium uppercase tracking-wider">
                 {selectedEvent.category}
               </span>
             </div>
 
             <div className="space-y-6 p-5 sm:p-7">
-              <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
+              <h2 className="font-display cc-text text-2xl font-bold sm:text-3xl">
                 {selectedEvent.title}
               </h2>
 
@@ -832,55 +829,55 @@ function Events({ userId }) {
               />
 
               <div>
-                <div className="mb-2.5 flex items-center gap-2">
-                  <Info size={17} className="text-fuchsia-300" />
-                  <h3 className="font-display font-semibold text-white">
+                <div className="mb-2 flex items-center gap-2">
+                  <Info size={16} className="cc-accent-text" />
+                  <h3 className="font-display cc-text font-semibold">
                     About this event
                   </h3>
                 </div>
 
-                <p className="whitespace-pre-wrap text-sm leading-7 text-slate-300">
+                <p className="cc-text-secondary whitespace-pre-wrap text-sm leading-7">
                   {selectedEvent.description}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4">
-                  <CalendarDays className="mb-2.5 text-fuchsia-300" size={19} />
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                <div className="cc-subtle rounded-2xl p-4">
+                  <CalendarDays className="cc-text-secondary mb-2" size={18} />
+                  <p className="font-mono cc-text-muted text-[10px] uppercase tracking-wider">
                     Event Date
                   </p>
-                  <p className="mt-1 text-sm font-medium text-white">
+                  <p className="cc-text mt-1 text-sm font-medium">
                     {formatDate(selectedEvent.event_date)}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4">
-                  <Clock className="mb-2.5 text-cyan-300" size={19} />
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                <div className="cc-subtle rounded-2xl p-4">
+                  <Clock className="cc-text-secondary mb-2" size={18} />
+                  <p className="font-mono cc-text-muted text-[10px] uppercase tracking-wider">
                     Event Time
                   </p>
-                  <p className="mt-1 text-sm font-medium text-white">
+                  <p className="cc-text mt-1 text-sm font-medium">
                     {formatTime(selectedEvent.event_date)}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4">
-                  <MapPin className="mb-2.5 text-amber-300" size={19} />
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                <div className="cc-subtle rounded-2xl p-4">
+                  <MapPin className="cc-text-secondary mb-2" size={18} />
+                  <p className="font-mono cc-text-muted text-[10px] uppercase tracking-wider">
                     Location
                   </p>
-                  <p className="mt-1 text-sm font-medium text-white">
+                  <p className="cc-text mt-1 text-sm font-medium">
                     {selectedEvent.location}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4">
-                  <Users className="mb-2.5 text-emerald-300" size={19} />
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                <div className="cc-subtle rounded-2xl p-4">
+                  <Users className="cc-text-secondary mb-2" size={18} />
+                  <p className="font-mono cc-text-muted text-[10px] uppercase tracking-wider">
                     Participants
                   </p>
-                  <p className="mt-1 text-sm font-medium text-white">
+                  <p className="cc-text mt-1 text-sm font-medium">
                     {participants[selectedEvent.id] || 0} students joined
                   </p>
                 </div>
@@ -888,16 +885,16 @@ function Events({ userId }) {
 
               {selectedEvent.created_by === userId ? (
                 <div className="space-y-3">
-                  <div className="rounded-xl border border-fuchsia-400/25 bg-fuchsia-400/10 p-3.5 text-center text-sm text-fuchsia-200">
+                  <div className="cc-accent-pill rounded-xl p-3.5 text-center text-sm">
                     You are the organizer of this event.
                   </div>
 
                   <button
                     type="button"
                     onClick={() => openParticipantsModal(selectedEvent)}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/10 py-3 text-sm font-medium text-cyan-200 transition hover:bg-cyan-400/20"
+                    className="cc-btn-secondary flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-medium"
                   >
-                    <Users size={17} />
+                    <Users size={16} />
                     View Participants ({participants[selectedEvent.id] || 0})
                   </button>
 
@@ -905,24 +902,24 @@ function Events({ userId }) {
                     <button
                       type="button"
                       onClick={() => openEditModal(selectedEvent)}
-                      className="btn-neon flex flex-1 items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold"
+                      className="cc-btn-primary flex flex-1 items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold"
                     >
-                      <Pencil size={16} />
+                      <Pencil size={15} />
                       Edit Event
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setDeletingEvent(selectedEvent)}
-                      className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 py-3 text-sm font-semibold text-rose-300 transition hover:bg-rose-500/20"
+                      className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 py-3 text-sm font-semibold text-rose-700 transition hover:bg-rose-500/20 dark:text-rose-300"
                     >
-                      <Trash2 size={16} />
+                      <Trash2 size={15} />
                       Delete Event
                     </button>
                   </div>
                 </div>
               ) : new Date(selectedEvent.event_date) < new Date() ? (
-                <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 text-center text-sm text-slate-400">
+                <div className="cc-subtle cc-text-secondary rounded-xl p-4 text-center text-sm">
                   This event has already been completed.
                 </div>
               ) : (
@@ -935,8 +932,8 @@ function Events({ userId }) {
                   }
                   className={`w-full rounded-xl py-3.5 text-sm font-semibold transition ${
                     joinedEvents.includes(selectedEvent.id)
-                      ? 'border border-white/12 bg-white/[0.06] text-slate-200 hover:border-rose-400/35 hover:bg-rose-500/15 hover:text-rose-200'
-                      : 'btn-neon'
+                      ? 'cc-btn-secondary hover:border-rose-500/35 hover:text-rose-600 dark:hover:text-rose-300'
+                      : 'cc-btn-primary'
                   }`}
                 >
                   {joinedEvents.includes(selectedEvent.id)
@@ -948,7 +945,7 @@ function Events({ userId }) {
               <button
                 type="button"
                 onClick={() => setSelectedEvent(null)}
-                className="w-full rounded-xl border border-white/10 bg-white/[0.03] py-3 text-sm text-slate-300 transition hover:bg-white/[0.08] hover:text-white"
+                className="cc-btn-secondary w-full rounded-xl py-3 text-sm"
               >
                 Back to Events
               </button>
@@ -960,25 +957,25 @@ function Events({ userId }) {
       {/* VIEW PARTICIPANTS MODAL */}
       {showParticipantsEvent && (
         <div
-          className="fixed inset-0 z-[55] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[55] flex items-center justify-center bg-black/45 p-4 backdrop-blur-sm"
           onClick={() => {
             setShowParticipantsEvent(null)
             setEventParticipants([])
           }}
         >
           <div
-            className="glass-modal flex max-h-[85vh] w-full max-w-xl flex-col overflow-hidden rounded-[28px]"
+            className="cc-modal flex max-h-[85vh] w-full max-w-xl flex-col overflow-hidden rounded-3xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/[0.09] p-5">
+            <div className="cc-border flex items-center justify-between border-b p-5">
               <div>
                 <div className="flex items-center gap-2">
-                  <Users size={19} className="text-cyan-300" />
-                  <h2 className="font-display text-xl font-bold text-white">
+                  <Users size={18} className="cc-accent-text" />
+                  <h2 className="font-display cc-text text-xl font-bold">
                     Event Participants
                   </h2>
                 </div>
-                <p className="mt-0.5 text-xs text-slate-400">
+                <p className="cc-text-secondary mt-0.5 text-xs">
                   {showParticipantsEvent.title}
                 </p>
               </div>
@@ -989,32 +986,32 @@ function Events({ userId }) {
                   setShowParticipantsEvent(null)
                   setEventParticipants([])
                 }}
-                className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition hover:bg-white/10 hover:text-white"
+                className="cc-text-secondary cc-hover-bg flex h-9 w-9 items-center justify-center rounded-xl"
               >
-                <X size={19} />
+                <X size={18} />
               </button>
             </div>
 
             <div className="overflow-y-auto p-5">
               <div className="mb-4 flex items-center justify-between">
-                <p className="text-xs text-slate-400">Students registered</p>
-                <span className="font-mono rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200">
+                <p className="cc-text-secondary text-xs">Students registered</p>
+                <span className="font-mono cc-accent-pill rounded-full px-3 py-1 text-xs font-medium">
                   {eventParticipants.length} registered
                 </span>
               </div>
 
               {loadingParticipants ? (
                 <div className="flex flex-col items-center justify-center py-14">
-                  <Loader2 className="mb-3 h-7 w-7 animate-spin text-cyan-400" />
-                  <p className="text-sm text-slate-400">Loading participants...</p>
+                  <Loader2 className="cc-text-secondary mb-3 h-7 w-7 animate-spin" />
+                  <p className="cc-text-secondary text-sm">Loading participants...</p>
                 </div>
               ) : eventParticipants.length === 0 ? (
                 <div className="py-12 text-center">
-                  <Users size={38} className="mx-auto mb-3 text-slate-600" />
-                  <h3 className="font-display font-semibold text-white">
+                  <Users size={36} className="cc-text-muted mx-auto mb-3" />
+                  <h3 className="font-display cc-text font-semibold">
                     No participants yet
                   </h3>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="cc-text-secondary mt-1 text-xs">
                     Students who join this event will appear here.
                   </p>
                 </div>
@@ -1030,22 +1027,22 @@ function Events({ userId }) {
                     return (
                       <div
                         key={registration.user_id}
-                        className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-3.5"
+                        className="cc-subtle flex items-center gap-3 rounded-2xl p-3.5"
                       >
                         <StudentAvatar profile={profile} size="w-11 h-11" />
 
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-white">
+                          <p className="cc-text truncate text-sm font-semibold">
                             {displayName}
                           </p>
 
                           {profile?.username && (
-                            <p className="font-mono truncate text-[11px] text-cyan-300">
+                            <p className="font-mono cc-accent-text truncate text-[11px]">
                               @{profile.username}
                             </p>
                           )}
 
-                          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
+                          <div className="cc-text-secondary mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
                             {profile?.department && (
                               <span className="inline-flex items-center gap-1">
                                 <GraduationCap size={12} />
@@ -1062,7 +1059,7 @@ function Events({ userId }) {
                           </div>
                         </div>
 
-                        <span className="shrink-0 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-medium text-emerald-300">
+                        <span className="shrink-0 rounded-full border border-emerald-500/30 bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
                           Joined
                         </span>
                       </div>
@@ -1072,14 +1069,14 @@ function Events({ userId }) {
               )}
             </div>
 
-            <div className="border-t border-white/[0.09] p-4">
+            <div className="cc-border border-t p-4">
               <button
                 type="button"
                 onClick={() => {
                   setShowParticipantsEvent(null)
                   setEventParticipants([])
                 }}
-                className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 text-sm text-slate-300 transition hover:bg-white/[0.09] hover:text-white"
+                className="cc-btn-secondary w-full rounded-xl py-2.5 text-sm"
               >
                 Close
               </button>
@@ -1090,10 +1087,10 @@ function Events({ userId }) {
 
       {/* CREATE / EDIT EVENT MODAL */}
       {creating && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-          <div className="glass-modal max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[28px] p-6">
-            <div className="mb-6 flex items-center justify-between">
-              <h2 className="font-display text-xl font-bold text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-sm">
+          <div className="cc-modal max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl p-6">
+            <div className="mb-5 flex items-center justify-between">
+              <h2 className="font-display cc-text text-xl font-bold">
                 {editingEvent ? 'Edit Campus Event' : 'Create Campus Event'}
               </h2>
 
@@ -1104,15 +1101,15 @@ function Events({ userId }) {
                   setEditingEvent(null)
                   resetForm()
                 }}
-                className="rounded-xl p-2 text-slate-400 transition hover:bg-white/10 hover:text-white"
+                className="cc-text-secondary cc-hover-bg rounded-xl p-2"
               >
-                <X size={20} />
+                <X size={19} />
               </button>
             </div>
 
             <form onSubmit={handleCreateEvent} className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-300">
+                <label className="cc-text-secondary mb-1.5 block text-xs font-semibold uppercase tracking-wider">
                   Event Title
                 </label>
                 <input
@@ -1123,12 +1120,12 @@ function Events({ userId }) {
                     setForm({ ...form, title: e.target.value })
                   }
                   placeholder="Enter event title"
-                  className="glass-input w-full rounded-xl px-4 py-3 text-sm"
+                  className="cc-input w-full rounded-xl px-4 py-3 text-sm"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-300">
+                <label className="cc-text-secondary mb-1.5 block text-xs font-semibold uppercase tracking-wider">
                   Description
                 </label>
                 <textarea
@@ -1140,13 +1137,13 @@ function Events({ userId }) {
                     setForm({ ...form, description: e.target.value })
                   }
                   placeholder="Describe your event..."
-                  className="glass-input w-full resize-none rounded-xl px-4 py-3 text-sm"
+                  className="cc-input w-full resize-none rounded-xl px-4 py-3 text-sm"
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-300">
+                  <label className="cc-text-secondary mb-1.5 block text-xs font-semibold uppercase tracking-wider">
                     Category
                   </label>
                   <select
@@ -1154,7 +1151,7 @@ function Events({ userId }) {
                     onChange={(e) =>
                       setForm({ ...form, category: e.target.value })
                     }
-                    className="glass-input w-full rounded-xl px-4 py-3 text-sm"
+                    className="cc-input w-full rounded-xl px-4 py-3 text-sm"
                   >
                     {categories.map((category) => (
                       <option key={category} value={category}>
@@ -1165,7 +1162,7 @@ function Events({ userId }) {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-300">
+                  <label className="cc-text-secondary mb-1.5 block text-xs font-semibold uppercase tracking-wider">
                     Location
                   </label>
                   <input
@@ -1176,13 +1173,13 @@ function Events({ userId }) {
                       setForm({ ...form, location: e.target.value })
                     }
                     placeholder="e.g. Auditorium, Block 1"
-                    className="glass-input w-full rounded-xl px-4 py-3 text-sm"
+                    className="cc-input w-full rounded-xl px-4 py-3 text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-300">
+                <label className="cc-text-secondary mb-1.5 block text-xs font-semibold uppercase tracking-wider">
                   Date and Time
                 </label>
                 <input
@@ -1197,12 +1194,12 @@ function Events({ userId }) {
                   onChange={(e) =>
                     setForm({ ...form, event_date: e.target.value })
                   }
-                  className="glass-input w-full rounded-xl px-4 py-3 text-sm"
+                  className="cc-input w-full rounded-xl px-4 py-3 text-sm"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-300">
+                <label className="cc-text-secondary mb-1.5 block text-xs font-semibold uppercase tracking-wider">
                   Image URL (Optional)
                 </label>
                 <input
@@ -1212,21 +1209,21 @@ function Events({ userId }) {
                     setForm({ ...form, image_url: e.target.value })
                   }
                   placeholder="https://example.com/event-image.jpg"
-                  className="glass-input w-full rounded-xl px-4 py-3 text-sm"
+                  className="cc-input w-full rounded-xl px-4 py-3 text-sm"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="btn-neon flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold"
+                className="cc-btn-primary flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold"
               >
                 {submitting ? (
-                  <Loader2 size={17} className="animate-spin" />
+                  <Loader2 size={16} className="animate-spin" />
                 ) : editingEvent ? (
-                  <Pencil size={17} />
+                  <Pencil size={16} />
                 ) : (
-                  <Plus size={17} />
+                  <Plus size={16} />
                 )}
 
                 {submitting
@@ -1244,19 +1241,19 @@ function Events({ userId }) {
 
       {/* DELETE CONFIRMATION MODAL */}
       {deletingEvent && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-          <div className="glass-modal w-full max-w-md rounded-[28px] border-rose-500/25 p-6">
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-500/30 bg-rose-500/15">
-              <Trash2 size={22} className="text-rose-400" />
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/45 p-4 backdrop-blur-sm">
+          <div className="cc-modal w-full max-w-md rounded-3xl p-6">
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-500/30 bg-rose-500/12">
+              <Trash2 size={20} className="text-rose-600 dark:text-rose-400" />
             </div>
 
-            <h2 className="font-display text-xl font-bold text-white">
+            <h2 className="font-display cc-text text-xl font-bold">
               Delete Event?
             </h2>
 
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+            <p className="cc-text-secondary mt-2 text-sm leading-relaxed">
               Are you sure you want to delete{' '}
-              <span className="font-semibold text-white">
+              <span className="cc-text font-semibold">
                 {deletingEvent.title}
               </span>
               ? This action cannot be undone. All registrations for this event
@@ -1268,7 +1265,7 @@ function Events({ userId }) {
                 type="button"
                 disabled={deleting}
                 onClick={() => setDeletingEvent(null)}
-                className="flex-1 rounded-xl border border-white/12 bg-white/[0.04] py-3 text-sm text-slate-200 transition hover:bg-white/[0.09] disabled:opacity-50"
+                className="cc-btn-secondary flex-1 rounded-xl py-3 text-sm font-medium disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -1280,9 +1277,9 @@ function Events({ userId }) {
                 className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-rose-600 py-3 text-sm font-semibold text-white transition hover:bg-rose-500 disabled:opacity-50"
               >
                 {deleting ? (
-                  <Loader2 size={16} className="animate-spin" />
+                  <Loader2 size={15} className="animate-spin" />
                 ) : (
-                  <Trash2 size={16} />
+                  <Trash2 size={15} />
                 )}
                 {deleting ? 'Deleting...' : 'Delete Event'}
               </button>

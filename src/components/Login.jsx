@@ -3,6 +3,7 @@ import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
+  CheckCircle2,
   Eye,
   EyeOff,
   GraduationCap,
@@ -10,28 +11,26 @@ import {
   Lock,
   Mail,
   MessageCircle,
+  Moon,
   ShieldCheck,
-  Sparkles,
+  Sun,
   Users,
 } from 'lucide-react'
-import { motion } from 'framer-motion'
-import { loginStudent } from '../lib/auth'
+import { loginStudent, requestPasswordReset } from '../lib/auth'
+import { getCurrentTheme, toggleAppTheme } from '../lib/theme'
 
 const perks = [
   {
     icon: ShieldCheck,
     text: 'Verified VIT-AP student-only access',
-    color: 'text-emerald-300',
   },
   {
     icon: MessageCircle,
     text: 'Realtime study circles & direct chat',
-    color: 'text-cyan-300',
   },
   {
     icon: Users,
-    text: 'Live campus feed, events & lost & found',
-    color: 'text-fuchsia-300',
+    text: 'Campus feed, events & lost and found',
   },
 ]
 
@@ -41,8 +40,12 @@ function Login({ onLogin, onSwitchToSignup, onBackHome }) {
     password: '',
   })
 
+  const [theme, setTheme] = useState(getCurrentTheme)
   const [showPassword, setShowPassword] = useState(false)
+  const [forgotMode, setForgotMode] = useState(false)
+  const [resetSent, setResetSent] = useState(false)
   const [message, setMessage] = useState('')
+  const [messageType, setMessageType] = useState('error')
   const [loading, setLoading] = useState(false)
 
   function handleChange(e) {
@@ -55,18 +58,37 @@ function Login({ onLogin, onSwitchToSignup, onBackHome }) {
   async function handleSubmit(e) {
     e.preventDefault()
     setMessage('')
+    setMessageType('error')
     setLoading(true)
 
     try {
+      if (forgotMode) {
+        const { error } = await requestPasswordReset({ email: form.email })
+
+        if (error) {
+          setMessage(error)
+          setMessageType('error')
+        } else {
+          setResetSent(true)
+          setMessageType('success')
+          setMessage(
+            'Password reset link sent! Check your VIT-AP inbox and spam folder.'
+          )
+        }
+        return
+      }
+
       const { data, error } = await loginStudent(form)
 
       if (error) {
         setMessage(error)
+        setMessageType('error')
       } else if (data?.user) {
         onLogin(data.user)
       }
     } catch (error) {
       setMessage('Something went wrong. Please try again.')
+      setMessageType('error')
       console.error(error)
     } finally {
       setLoading(false)
@@ -74,19 +96,14 @@ function Login({ onLogin, onSwitchToSignup, onBackHome }) {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#05060b] text-white">
-      {/* Background texture + ambient neon orbs */}
-      <div className="bg-grid-pattern pointer-events-none fixed inset-0 opacity-60 [mask-image:radial-gradient(ellipse_80%_70%_at_50%_25%,#000_25%,transparent_100%)]" />
-      <div className="animate-aurora-float pointer-events-none fixed -left-24 top-10 h-[440px] w-[440px] rounded-full bg-cyan-500/20 blur-[135px]" />
-      <div className="animate-aurora-drift pointer-events-none fixed -right-20 bottom-10 h-[460px] w-[460px] rounded-full bg-violet-600/25 blur-[140px]" />
-
-      <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col px-4 py-6 sm:px-6 lg:px-8">
-        {/* Top utility bar */}
-        <div className="flex items-center justify-between">
+    <div className="cc-canvas cc-text min-h-screen">
+      <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-4 py-5 sm:px-6 lg:px-8">
+        {/* Top bar */}
+        <div className="flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-sm text-slate-300 backdrop-blur-xl transition hover:border-white/20 hover:bg-white/[0.09] hover:text-white"
+            className="cc-btn-secondary inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium"
           >
             <ArrowLeft size={16} />
             Back to home
@@ -94,136 +111,133 @@ function Login({ onLogin, onSwitchToSignup, onBackHome }) {
 
           <button
             type="button"
-            onClick={onBackHome}
-            className="flex items-center gap-2.5 lg:hidden"
+            onClick={() => setTheme(toggleAppTheme())}
+            className="cc-btn-secondary flex h-9 w-9 items-center justify-center rounded-xl"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-violet-500 to-fuchsia-500 p-[1px]">
-              <div className="flex h-full w-full items-center justify-center rounded-[11px] bg-[#070913]">
-                <GraduationCap size={18} className="text-cyan-300" />
-              </div>
-            </div>
-            <span className="font-display text-lg font-bold text-white">
-              Campus<span className="text-gradient-neon">Connect</span>
-            </span>
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
         </div>
 
         {/* Split layout */}
-        <div className="grid flex-1 items-center gap-10 py-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Showcase Panel */}
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden lg:col-span-6 lg:block"
-          >
+        <div className="grid flex-1 items-center gap-10 py-8 lg:grid-cols-12 lg:gap-12">
+          {/* Left info panel (Desktop) */}
+          <div className="hidden lg:col-span-6 lg:block">
             <div className="inline-flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 via-violet-500 to-fuchsia-500 p-[1px] shadow-[0_0_30px_rgba(139,92,246,0.45)]">
-                <div className="flex h-full w-full items-center justify-center rounded-[15px] bg-[#070913]">
-                  <GraduationCap size={24} className="text-cyan-300" />
-                </div>
+              <div className="cc-btn-primary flex h-11 w-11 items-center justify-center rounded-2xl">
+                <GraduationCap size={22} />
               </div>
               <div>
-                <p className="font-display text-2xl font-bold tracking-tight text-white">
-                  Campus<span className="text-gradient-neon">Connect</span>
+                <p className="font-display cc-text text-xl font-bold tracking-tight">
+                  Campus Connect
                 </p>
-                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
+                <p className="font-mono cc-text-muted text-[11px] uppercase tracking-[0.18em]">
                   VIT-AP University
                 </p>
               </div>
             </div>
 
-            <h1 className="font-display mt-10 text-5xl font-bold leading-[1.08] tracking-tight text-white">
-              Jump back into
-              <br />
-              <span className="text-gradient-neon">your campus live.</span>
+            <h1 className="font-display cc-text mt-8 text-4xl font-bold leading-tight tracking-tight xl:text-5xl">
+              Welcome back to your campus space.
             </h1>
 
-            <p className="mt-5 max-w-md text-base leading-relaxed text-slate-300/90">
-              Catch up on trending posts, study circle discussions, upcoming
-              club events, and messages from classmates.
+            <p className="cc-text-secondary mt-4 max-w-md text-base leading-relaxed">
+              Catch up on campus posts, study circle discussions, club events,
+              and direct messages from classmates.
             </p>
 
-            <div className="mt-8 space-y-3.5">
+            <div className="mt-7 space-y-3">
               {perks.map((perk) => {
                 const Icon = perk.icon
 
                 return (
                   <div
                     key={perk.text}
-                    className="flex w-fit items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 backdrop-blur-xl"
+                    className="cc-glass flex w-fit items-center gap-3 rounded-2xl px-4 py-3"
                   >
-                    <Icon size={18} className={perk.color} />
-                    <span className="text-sm text-slate-200">{perk.text}</span>
+                    <Icon size={17} className="cc-accent-text shrink-0" />
+                    <span className="cc-text text-sm font-medium">{perk.text}</span>
                   </div>
                 )
               })}
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Form Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto w-full max-w-md lg:col-span-6 lg:mr-0"
-          >
-            <div className="relative rounded-[30px] bg-gradient-to-br from-cyan-400/35 via-violet-500/30 to-fuchsia-500/30 p-[1px] shadow-[0_30px_90px_rgba(0,0,0,0.6)]">
-              <div className="rounded-[29px] bg-[#090c18]/90 p-7 backdrop-blur-2xl sm:p-9">
-                <div className="mb-7">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[11px] font-medium text-cyan-200">
-                    <Sparkles size={12} />
-                    Welcome back
+          <div className="mx-auto w-full max-w-md lg:col-span-6 lg:mr-0">
+            <div className="cc-glass-strong rounded-3xl p-6 sm:p-9">
+              <div className="mb-6">
+                <div className="mb-4 flex items-center gap-2.5 lg:hidden">
+                  <div className="cc-btn-primary flex h-9 w-9 items-center justify-center rounded-xl">
+                    <GraduationCap size={18} />
+                  </div>
+                  <span className="font-display cc-text text-lg font-bold">
+                    Campus Connect
                   </span>
-
-                  <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-white">
-                    Log in to your account
-                  </h2>
-                  <p className="mt-1.5 text-sm text-slate-400">
-                    Use your VIT-AP student email to continue.
-                  </p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  {/* Email */}
-                  <div>
-                    <label
-                      htmlFor="login-email"
-                      className="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-300"
-                    >
-                      Student Email
-                    </label>
-                    <div className="relative">
-                      <Mail
-                        size={18}
-                        className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-                      />
-                      <input
-                        id="login-email"
-                        name="email"
-                        type="email"
-                        placeholder="you@vitapstudent.ac.in"
-                        value={form.email}
-                        onChange={handleChange}
-                        autoComplete="email"
-                        required
-                        className="w-full rounded-xl border border-white/12 bg-white/[0.04] py-3.5 pl-11 pr-4 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-cyan-400/70 focus:bg-white/[0.06] focus:ring-4 focus:ring-cyan-400/10"
-                      />
-                    </div>
-                  </div>
+                <h2 className="font-display cc-text text-2xl font-bold tracking-tight sm:text-3xl">
+                  {forgotMode ? 'Reset your password' : 'Log in'}
+                </h2>
+                <p className="cc-text-secondary mt-1 text-sm">
+                  {forgotMode
+                    ? 'We will send a reset link to your VIT-AP email.'
+                    : 'Use your @vitapstudent.ac.in email to continue.'}
+                </p>
+              </div>
 
-                  {/* Password */}
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label
+                    htmlFor="login-email"
+                    className="cc-text-secondary mb-1.5 block text-xs font-semibold uppercase tracking-wider"
+                  >
+                    Student Email
+                  </label>
+                  <div className="relative">
+                    <Mail
+                      size={17}
+                      className="cc-text-muted pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2"
+                    />
+                    <input
+                      id="login-email"
+                      name="email"
+                      type="email"
+                      placeholder="you@vitapstudent.ac.in"
+                      value={form.email}
+                      onChange={handleChange}
+                      autoComplete="email"
+                      required
+                      className="cc-input w-full rounded-xl py-3 pl-10 pr-4 text-sm"
+                    />
+                  </div>
+                </div>
+
+                {!forgotMode && (
                   <div>
-                    <label
-                      htmlFor="login-password"
-                      className="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-300"
-                    >
-                      Password
-                    </label>
+                    <div className="mb-1.5 flex items-center justify-between">
+                      <label
+                        htmlFor="login-password"
+                        className="cc-text-secondary block text-xs font-semibold uppercase tracking-wider"
+                      >
+                        Password
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setForgotMode(true)
+                          setResetSent(false)
+                          setMessage('')
+                        }}
+                        className="cc-accent-text text-xs font-medium hover:underline"
+                      >
+                        Forgot password?
+                      </button>
+                    </div>
                     <div className="relative">
                       <Lock
-                        size={18}
-                        className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                        size={17}
+                        className="cc-text-muted pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2"
                       />
                       <input
                         id="login-password"
@@ -234,68 +248,87 @@ function Login({ onLogin, onSwitchToSignup, onBackHome }) {
                         onChange={handleChange}
                         autoComplete="current-password"
                         required
-                        className="w-full rounded-xl border border-white/12 bg-white/[0.04] py-3.5 pl-11 pr-12 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-cyan-400/70 focus:bg-white/[0.06] focus:ring-4 focus:ring-cyan-400/10"
+                        className="cc-input w-full rounded-xl py-3 pl-10 pr-12 text-sm"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
-                        className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 transition hover:bg-white/10 hover:text-white"
+                        className="cc-text-muted cc-hover-bg absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1"
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                       >
-                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                        {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                       </button>
                     </div>
                   </div>
+                )}
 
-                  {message && (
-                    <div
-                      role="alert"
-                      className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
-                    >
-                      <AlertCircle size={18} className="mt-0.5 shrink-0 text-rose-400" />
-                      <span>{message}</span>
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="btn-neon group mt-2 flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                {message && (
+                  <div
+                    role={messageType === 'error' ? 'alert' : 'status'}
+                    className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm ${
+                      messageType === 'error'
+                        ? 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-200'
+                        : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200'
+                    }`}
                   >
-                    {loading ? (
-                      <>
-                        <Loader2 size={18} className="animate-spin" />
-                        Logging in...
-                      </>
+                    {messageType === 'error' ? (
+                      <AlertCircle size={17} className="mt-0.5 shrink-0 text-rose-600 dark:text-rose-400" />
                     ) : (
-                      <>
-                        Login to Campus Connect
-                        <ArrowRight
-                          size={17}
-                          className="transition-transform duration-200 group-hover:translate-x-1"
-                        />
-                      </>
+                      <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                     )}
-                  </button>
-                </form>
+                    <span>{message}</span>
+                  </div>
+                )}
 
-                <div className="mt-6 border-t border-white/[0.08] pt-6 text-center text-sm text-slate-400">
-                  Don&apos;t have an account?{' '}
+                <button
+                  type="submit"
+                  disabled={loading || (forgotMode && resetSent)}
+                  className="cc-btn-primary mt-2 flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 size={17} className="animate-spin" />
+                      {forgotMode ? 'Sending Reset Link...' : 'Logging in...'}
+                    </>
+                  ) : (
+                    <>
+                      {forgotMode ? 'Send Password Reset Link' : 'Log in'}
+                      <ArrowRight size={16} />
+                    </>
+                  )}
+                </button>
+
+                {forgotMode && (
                   <button
                     type="button"
-                    onClick={onSwitchToSignup}
-                    className="font-semibold text-cyan-300 transition hover:text-cyan-200 hover:underline"
+                    onClick={() => {
+                      setForgotMode(false)
+                      setResetSent(false)
+                      setMessage('')
+                    }}
+                    className="cc-btn-secondary w-full rounded-xl py-2.5 text-xs font-medium"
                   >
-                    Create one
+                    Back to Login
                   </button>
-                </div>
+                )}
+              </form>
 
-                <p className="font-mono mt-4 text-center text-[11px] text-slate-500">
-                  Exclusive to @vitapstudent.ac.in accounts
-                </p>
+              <div className="cc-border cc-text-secondary mt-6 border-t pt-5 text-center text-sm">
+                Don&apos;t have an account?{' '}
+                <button
+                  type="button"
+                  onClick={onSwitchToSignup}
+                  className="cc-accent-text font-semibold hover:underline"
+                >
+                  Create one
+                </button>
               </div>
+
+              <p className="font-mono cc-text-muted mt-4 text-center text-[11px]">
+                Exclusive to @vitapstudent.ac.in accounts
+              </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </div>

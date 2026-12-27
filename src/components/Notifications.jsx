@@ -8,11 +8,13 @@ import {
   X,
   CalendarX,
   BookOpen,
+  Trash2,
 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 function Notifications({
   userId,
+  mode = 'bell',
   onOpenPost,
   onOpenConversation,
   onOpenStudyCircle,
@@ -21,6 +23,7 @@ function Notifications({
   const [unreadCount, setUnreadCount] = useState(0)
   const [isOpen, setIsOpen] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [filter, setFilter] = useState('all')
   const [toast, setToast] = useState(null)
 
   const toastTimer = useRef(null)
@@ -79,6 +82,8 @@ function Notifications({
 
   // Show instant message notification popup
   const showMessageToast = useCallback(async (notification) => {
+    if (localStorage.getItem('cc_dm_toasts') === 'false') return
+
     const { data: profile } = await supabase
       .from('profiles')
       .select('id, full_name, username')
@@ -111,7 +116,7 @@ function Notifications({
     fetchNotifications()
 
     const channel = supabase
-      .channel(`notifications-${userId}`)
+      .channel(`notifications-${mode}-${userId}`)
       .on(
         'postgres_changes',
         {
@@ -122,6 +127,7 @@ function Notifications({
         },
         (payload) => {
           if (
+            mode === 'bell' &&
             payload.eventType === 'INSERT' &&
             payload.new?.type === 'message' &&
             payload.new?.actor_id !== userId
@@ -141,7 +147,7 @@ function Notifications({
         clearTimeout(toastTimer.current)
       }
     }
-  }, [userId, fetchNotifications, showMessageToast])
+  }, [userId, mode, fetchNotifications, showMessageToast])
 
   const markAsRead = async (notificationId) => {
     const { error } = await supabase
@@ -183,6 +189,31 @@ function Notifications({
     )
 
     setUnreadCount(0)
+  }
+
+  const deleteNotification = async (e, notificationId) => {
+    e.stopPropagation()
+
+    const target = notifications.find(item => item.id === notificationId)
+
+    const { error } = await supabase
+      .from('notifications')
+      .delete()
+      .eq('id', notificationId)
+      .eq('recipient_id', userId)
+
+    if (error) {
+      console.error('Error deleting notification:', error.message)
+      return
+    }
+
+    setNotifications(previous =>
+      previous.filter(item => item.id !== notificationId)
+    )
+
+    if (target && !target.is_read) {
+      setUnreadCount(previous => Math.max(0, previous - 1))
+    }
   }
 
   // Open the exact post, conversation or Study Circle
@@ -274,7 +305,165 @@ function Notifications({
     return new Date(date).toLocaleDateString()
   }
 
+  function renderIcon(type) {
+    if (type === 'like') {
+      return <Heart size={17} className="text-rose-400" />
+    }
+    if (type === 'message') {
+      return <MessageCircle size={17} className="text-emerald-300" />
+    }
+    if (type === 'event_cancelled') {
+      return <CalendarX size={17} className="text-rose-400" />
+    }
+    if (['study_circle_join', 'study_circle_message'].includes(type)) {
+      return <BookOpen size={17} className="text-violet-300" />
+    }
+    return <MessageCircle size={17} className="text-cyan-300" />
+  }
+
   if (!userId) return null
+
+  const visibleNotifications =
+    mode === 'page' && filter === 'unread'
+      ? notifications.filter(item => !item.is_read)
+      : notifications
+
+  // Full-page Notifications view
+  if (mode === 'page') {
+    return (
+      <div className="max-w-4xl space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setFilter('all')}
+              className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                filter === 'all'
+                  ? 'btn-neon'
+                  : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              All ({notifications.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilter('unread')}
+              className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                filter === 'unread'
+                  ? 'btn-neon'
+                  : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              Unread ({unreadCount})
+            </button>
+          </div>
+
+          {unreadCount > 0 && (
+            <button
+              type="button"
+              onClick={markAllAsRead}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/25 bg-cyan-400/10 px-3.5 py-2 text-xs font-medium text-cyan-200 transition hover:bg-cyan-400/20"
+            >
+              <CheckCheck size={15} />
+              Mark all as read
+            </button>
+          )}
+        </div>
+
+        <div className="glass-panel overflow-hidden rounded-[26px]">
+          {loading ? (
+            <div className="flex justify-center py-16">
+              <Loader2 className="animate-spin text-cyan-400" size={26} />
+            </div>
+          ) : visibleNotifications.length === 0 ? (
+            <div className="px-6 py-16 text-center">
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-400/25 bg-sky-400/10 text-sky-300">
+                <Bell size={24} />
+              </div>
+              <p className="font-display text-lg font-semibold text-white">
+                {filter === 'unread' ? 'All caught up!' : 'No notifications yet'}
+              </p>
+              <p className="mt-1 text-sm text-slate-400">
+                {filter === 'unread'
+                  ? 'You have no unread notifications right now.'
+                  : 'Likes, comments, direct messages, and study circle updates will appear here.'}
+              </p>
+            </div>
+          ) : (
+            visibleNotifications.map(notification => {
+              const isStudyCircleNotification = [
+                'study_circle_join',
+                'study_circle_message',
+              ].includes(notification.type)
+
+              return (
+                <div
+                  key={notification.id}
+                  onClick={() => handleNotificationClick(notification)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      handleNotificationClick(notification)
+                    }
+                  }}
+                  className={`flex cursor-pointer items-start gap-3.5 border-b border-white/[0.06] px-5 py-4 transition last:border-b-0 hover:bg-white/[0.06] ${
+                    !notification.is_read ? 'bg-cyan-400/[0.06]' : ''
+                  }`}
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05]">
+                    {renderIcon(notification.type)}
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm leading-5 text-slate-100">
+                      {getMessage(notification)}
+                    </p>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                      <span className="font-mono text-[11px] text-slate-500">
+                        {getTime(notification.created_at)}
+                      </span>
+                      {notification.type === 'message' && (
+                        <span className="text-[11px] font-medium text-emerald-300">
+                          Open conversation →
+                        </span>
+                      )}
+                      {isStudyCircleNotification && (
+                        <span className="text-[11px] font-medium text-violet-300">
+                          Open Study Circle →
+                        </span>
+                      )}
+                      {notification.post_id && (
+                        <span className="text-[11px] font-medium text-cyan-300">
+                          View post →
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-2">
+                    {!notification.is_read && (
+                      <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
+                    )}
+                    <button
+                      type="button"
+                      onClick={(e) => deleteNotification(e, notification.id)}
+                      className="rounded-lg p-1.5 text-slate-500 transition hover:bg-rose-500/15 hover:text-rose-300"
+                      aria-label="Delete notification"
+                      title="Delete notification"
+                    >
+                      <Trash2 size={15} />
+                    </button>
+                  </div>
+                </div>
+              )
+            })
+          )}
+        </div>
+      </div>
+    )
+  }
 
   return (
     <>
@@ -409,32 +598,7 @@ function Notifications({
                         }`}
                       >
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05]">
-                          {notification.type === 'like' ? (
-                            <Heart
-                              size={17}
-                              className="text-rose-400"
-                            />
-                          ) : notification.type === 'message' ? (
-                            <MessageCircle
-                              size={17}
-                              className="text-emerald-300"
-                            />
-                          ) : notification.type === 'event_cancelled' ? (
-                            <CalendarX
-                              size={17}
-                              className="text-rose-400"
-                            />
-                          ) : isStudyCircleNotification ? (
-                            <BookOpen
-                              size={17}
-                              className="text-violet-300"
-                            />
-                          ) : (
-                            <MessageCircle
-                              size={17}
-                              className="text-cyan-300"
-                            />
-                          )}
+                          {renderIcon(notification.type)}
                         </div>
 
                         <div className="min-w-0 flex-1">
